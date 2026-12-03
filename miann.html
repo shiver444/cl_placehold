@@ -56,8 +56,7 @@
     inset:0;
     pointer-events:none;
     z-index:999;
-    opacity:0.06;
-    mix-blend-mode:overlay;
+    opacity:0.02;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -267,6 +266,19 @@
     box-shadow:0 0 22px rgba(232,35,43,0.45);
   }
 
+  .cw-fallback{
+    text-align:center;
+    color:var(--ash);
+    font-size:0.85rem;
+    line-height:1.6;
+    max-width:44ch;
+    margin:1rem auto 0;
+    padding:1rem 1.2rem;
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .cw-fallback[hidden]{ display:none; }
+  .cw-fallback a{ color:var(--bone); text-decoration:underline; }
   .divider{
     width:100%;
     height:1px;
@@ -378,7 +390,17 @@
     <h2 class="section-title">Get in!</h2>
   </div>
   <div id="credential-widget"></div>
-  <script src="https://miann.crithlabs.com/cp.js"></script>
+  <p id="cw-fallback" class="cw-fallback" hidden>The card box didn't load. Try refreshing the page, or turn off your ad blocker for this site. Still stuck? Email <a href="mailto:crith@crithlabs.com">crith@crithlabs.com</a>.</p>
+  <script>
+    (function(){
+      var box = document.getElementById('credential-widget'), msg = document.getElementById('cw-fallback');
+      if (!box || !msg) return;
+      window.cwFail = function(){ msg.hidden = false; };
+      setTimeout(function(){ if (!box.children.length) msg.hidden = false; }, 8000);
+      new MutationObserver(function(){ if (box.children.length) msg.hidden = true; }).observe(box, { childList: true });
+    })();
+  </script>
+  <script src="https://miann.crithlabs.com/cp.js" onerror="cwFail()"></script>
 </section>
 
 <div class="divider" style="max-width:900px;"></div>
@@ -398,6 +420,11 @@
     
     <a class="contact-card" href="https://www.youtube.com/@miannverse" target="_blank" rel="noopener">
       <span class="label">YouTube</span>
+      <span class="value">@miannverse</span>
+    </a>
+
+    <a class="contact-card" href="https://soundcloud.com/miannverse" target="_blank" rel="noopener">
+      <span class="label">SoundCloud</span>
       <span class="value">@miannverse</span>
     </a>
 
